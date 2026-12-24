@@ -70,6 +70,27 @@
               <a class="btn" href="rendez-vous.html">Demander un rendez-vous</a>
               <a class="link-arrow" href="approche.html">Le déroulement d'une séance →</a>
             </div>
+            <!-- Bouton de Noël : début (à retirer après les fêtes, jusqu'à « fin ») -->
+            <style>
+              .noel{position:relative;display:flex;align-items:center;justify-content:center;gap:12px;width:20rem;max-width:100%;min-height:68px;margin-top:var(--space-xl);padding:20px 16px 8px;border-radius:999px;border:2px solid #d9b25a;background:linear-gradient(180deg,#a81c2b,#86121f);color:#fffaf0;font:500 clamp(1rem,4.6vw,1.125rem)/1.2 var(--font-body);white-space:nowrap;letter-spacing:.02em;text-decoration:none;box-shadow:0 8px 20px -10px rgb(70 10 20/.55);transition:background .25s,box-shadow .25s}
+              .noel:hover{background:#7a101c;color:#fffaf0;box-shadow:0 10px 24px -10px rgb(70 10 20/.7)}
+              .noel:active{transform:translateY(1px)}
+              .noel:focus-visible{outline:3px solid #1f5a3c;outline-offset:12px}
+              .noel .neige{position:absolute;left:-2px;top:-12px;width:calc(100% + 4px);height:44px;overflow:visible;pointer-events:none;filter:drop-shadow(0 0 .8px rgb(60 70 110/.55)) drop-shadow(0 2px 2px rgb(40 20 50/.35))}
+              .noel .paquet{flex:none;width:28px;height:28px}
+              .noel .flocons{position:absolute;inset:0;overflow:hidden;border-radius:inherit;pointer-events:none}
+              .noel .flocons i{position:absolute;top:-6px;width:4px;height:4px;border-radius:50%;background:#fff;opacity:.75;animation:flocon 9s linear infinite}
+              @keyframes flocon{from{transform:translate(0,0)}50%{transform:translate(6px,40px)}to{transform:translate(-2px,80px)}}
+              @media (max-width:920px){.noel{order:2;justify-self:center;margin:var(--space-sm) auto var(--space-md)}}
+              @media (prefers-reduced-motion:reduce){.noel .flocons i{animation:none;top:58%}}
+            </style>
+            <a class="noel" href="cadeau/">
+              <span class="flocons" aria-hidden="true"><i style="left:5%;animation-delay:-1s"></i><i style="left:10%;animation-delay:-6s;animation-duration:11s"></i><i style="left:89%;animation-delay:-3.5s"></i><i style="left:93%;animation-delay:-8s;animation-duration:12s"></i></span>
+              <svg class="paquet" viewBox="0 0 28 28" aria-hidden="true"><path fill="#1f6b45" d="M4 13h20v12a1.5 1.5 0 0 1-1.500 1.500h-17A1.500 1.500 0 0 1 4 25z"/><path fill="#2b8157" d="M2.500 8.500h23V14h-23z"/><path fill="#e6c26e" d="M12.200 8.500h3.600v18h-3.600z"/><path fill="none" stroke="#e6c26e" stroke-width="2" stroke-linejoin="round" d="M14 8.500C12 3 6.500 1.500 6 4.500s4 4 8 4c4 0 8.500-1 8-4S16 3 14 8.500z"/></svg>
+              <span>Un cadeau pour les fêtes</span>
+              <svg class="neige" viewBox="0 0 324 44" preserveAspectRatio="none" aria-hidden="true"><path fill="#fff" d="M9 33C4 25 11 14 25 10C42 4 60 8 80 7C104 5 120 1 146 4C168 7 184 8 206 5C232 1 254 5 276 6C296 7 312 15 316 25C318 32 311 36 306 31C302 27 298 23 291 23C284 23 284 32 277 32C270 32 271 21 262 20C250 19 246 24 236 23C227 22 226 19 218 20C210 21 211 29 204 29C197 29 198 20 188 19C174 18 168 22 156 21C146 20 144 18 136 19C127 20 129 34 121 34C113 34 115 21 105 20C93 19 88 23 78 22C69 21 66 20 59 21C51 22 53 30 46 30C39 30 40 23 33 23C25 24 21 28 18 32C15 36 11 36 9 33Z"/></svg>
+            </a>
+            <!-- Bouton de Noël : fin -->
           </div>
           <figure class="breath" id="souffle">
             <div class="breath-stage">
