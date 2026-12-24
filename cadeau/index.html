@@ -20,14 +20,14 @@ h1,h2{color:var(--titre);line-height:1.08;outline:none}h1{font-size:42px;margin:
 .offrir{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin:28px 0 8px}.offrir span{flex-basis:100%;text-align:center;font-size:16px;color:var(--gris)}.offrir a{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;font-size:17px;text-decoration:none;color:var(--dessins);background:#fff;border:1px solid #a9b2c8;border-radius:24px}
 button{min-height:48px;padding:0 22px;font:inherit;font-size:17px;color:#fff;background:var(--dessins);border:1px solid var(--dessins);border-radius:24px;cursor:pointer}button.pause{color:var(--dessins);background:#fff;border-color:#a9b2c8;min-height:44px;font-size:16px}:is(button,a,h1,h2):focus-visible{outline:3px solid #C9A24B;outline-offset:3px;border-radius:8px}
 .jour header{position:relative;margin:0 -22px 24px -22px;padding:30px 22px 22px;background:var(--voile)}.entete .dessin{position:absolute;top:24px;right:10px;width:118px;height:80px}.quand{font-size:16px;color:var(--gris)}.jour h2{margin:0 118px 8px 0}.intro{font-size:23px;line-height:1.28;color:#66501f;padding-right:4px}.ideal{margin-top:16px;padding-top:12px;border-top:1px solid #cfd6ea}.ideal p{font:italic 500 21px/1.2 "Cormorant Garamond",Georgia,serif;color:#66501f}.ideal ul{list-style:none;display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:8px}.ideal li{display:flex;align-items:center;gap:9px;font-size:16px;line-height:1.3}.picto{flex:none;fill:none;stroke:var(--dessins);stroke-width:1.25;stroke-linecap:round;stroke-linejoin:round}.picto text{font:400 13.5px Spectral,Georgia,serif;font-variant-numeric:lining-nums;fill:var(--dessins);stroke:none;text-anchor:middle}
-.film{background:var(--voile);border-radius:14px;text-align:center;padding:4px 0 14px;margin-bottom:26px}.film svg{display:block;width:100%;max-width:360px;aspect-ratio:1;margin:0 auto 4px}.film text,.souffle text{font-size:19px;fill:var(--dessins);font-variant-numeric:lining-nums}
+.film{background:var(--voile);border-radius:14px;text-align:center;padding:4px 0 14px;margin-bottom:26px}.film>svg{display:block;width:100%;max-width:360px;aspect-ratio:1;margin:0 auto 4px}.film text,.souffle text{font-size:19px;fill:var(--dessins);font-variant-numeric:lining-nums}
 .trait,.film .pt,.souffle .pt{fill:var(--dessins)}.trait,.souffles .trait{fill:var(--dessins)}.peau{fill:oklch(from var(--dessins) var(--clair,.925) calc(c*.3) h)}.papier{fill:#fff}.or{fill:#EBCC88}.acc .trait{fill:var(--accent)}.chaleur{fill:#E2BE63;fill-opacity:.6}.flammefond{fill:#F6E7BE}.coeur{fill:#E2BE63}.pt{fill:var(--accent)}.halo{fill:var(--accent);fill-opacity:.24}.bord{fill:var(--dessins);stroke:var(--dessins);stroke-linejoin:round}.os{opacity:.55}.film .halo{fill:#C9A24B;fill-opacity:.5}
 .pas{list-style:none}.pas li{display:grid;grid-template-columns:44px 1fr;margin-bottom:16px;align-items:start}.num{font-size:46px;line-height:.74;color:var(--accent);font-variant-numeric:lining-nums}
-.geste{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%;margin:10px 0 6px}.geste figure{margin:0}.geste svg{display:block;width:100%;height:auto;background:var(--voile);border-radius:14px}.film .second{max-width:250px;aspect-ratio:13/12;margin-top:14px}.film .seconde{margin-bottom:10px}.lire{text-align:center;margin-bottom:22px}.point .lire{margin:0 0 12px}.film p{font-size:16px;color:var(--gris);margin-bottom:8px}
+.geste{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%;margin:10px 0 6px}.geste figure{margin:0}.geste figure>svg{display:block;width:100%;height:auto;background:var(--voile);border-radius:14px}.film .second{max-width:250px;aspect-ratio:13/12;margin-top:14px}.film .seconde{margin-bottom:10px}.lire{text-align:center;margin-bottom:22px}.point .lire{margin:0 0 12px}.film p{font-size:16px;color:var(--gris);margin-bottom:8px}
 /* La main arrive, se pose le temps d'une respiration, puis s'éloigne. Le halo du point suit le souffle. */
 .halo{transform-box:fill-box;transform-origin:center}.va{animation:poser 9s ease-in-out infinite}:is(.point,.geste) .halo{animation:souffler 9s ease-in-out infinite}.fixe :is(.va,.halo),.respire :is(.va,.halo){animation:none!important}
 @keyframes poser{0%,100%{transform:translate(var(--x),var(--y)) rotate(var(--r,0deg))}15%,86%{transform:translate(0,0) rotate(0deg)}}@keyframes souffler{0%,15%,86%,100%{transform:scale(1)}50%{transform:scale(1.42)}}
-.point{background:var(--voile);border-radius:14px;padding:20px 20px 16px;margin:28px 0}.plans{display:grid;grid-template-columns:1fr 1fr;gap:10px 6px;margin-bottom:12px}.plans figure{margin:0;text-align:center}.plans figure:last-child:nth-child(odd){grid-column:1/-1;justify-self:center;width:50%}.plans svg{display:block;width:100%;height:auto}.plans figcaption{font-size:16px;line-height:1.3;color:var(--gris)}:is(.plans,.geste) .pt{fill:var(--accent);stroke:none}:is(.plans,.geste) .halo{fill:var(--accent);fill-opacity:.24;stroke:none}
+.point{background:var(--voile);border-radius:14px;padding:20px 20px 16px;margin:28px 0}.plans{display:grid;grid-template-columns:1fr 1fr;gap:10px 6px;margin-bottom:12px}.plans figure{margin:0;text-align:center}.plans figure:last-child:nth-child(odd){grid-column:1/-1;justify-self:center;width:50%}.plans figure>svg{display:block;width:100%;height:auto}.plans figcaption{font-size:16px;line-height:1.3;color:var(--gris)}:is(.plans,.geste) .pt{fill:var(--accent);stroke:none}:is(.plans,.geste) .halo{fill:var(--accent);fill-opacity:.24;stroke:none}
 .souffle{margin-top:16px;text-align:center}.souffle svg{display:block;width:100%;height:auto;margin-bottom:12px}.avant{margin-top:6px;text-align:center;font-size:16px}.avant a{display:inline-flex;align-items:center;min-height:44px}a{color:#38306F}
 .pourquoi p{color:var(--gris)}nav{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;margin-top:34px;padding-top:14px;border-top:1px solid #d5daea;font-size:16px}nav a{display:inline-flex;align-items:center;min-height:44px}nav>:last-child{justify-self:end;text-align:right}
 .vers{min-height:62vh;display:flex;flex-direction:column;justify-content:center;text-align:center}.vers .phrase{line-height:1.45}.auteur{margin-top:26px;font-size:16px;color:var(--gris)}.signature{padding:20px 0 0;text-align:center;font-size:27px;color:#363158}
@@ -485,19 +485,27 @@ GESTES.profilBuste=()=>{
 const RACCORD=[[83,57,6],[82,66,7]];
 /* Une main de profil, doigts allongés : le poignet en (0,0), les doigts vers le haut. */
 const TRANCHE=lisse([[-3.6,5],[-4.4,-4],[-4.6,-12],[-3.6,-22],[-1.8,-30],[.6,-32],[2.4,-29],[2.8,-21],[4.6,-12],[4.4,-4],[3.8,5]]),PINCE=lisse([[-3.8,5],[-6.4,-2],[-7.4,-10],[-5,-17.6],[1,-19.6],[6,-15.6],[7,-8],[5,0],[3.8,5]]);
-const COTE=[ /* instant, coude, poignet, angle de la main */
-  [0,63,78,38,80,-1.5],[.08,63,78,38,80,-1.5],[.24,62,77,36,78,-1.5],[.34,62,77,36,78,-1.5],[.44,62,78,37,79,-1.55],[.52,62,78,37,79,-1.55],[.61,72,96,47,106,-1.5],[.72,82,101,57.4,86,-.36],[1,82,101,57.4,86,-.36]];
+/* Les mains jointes, vues de côté : le dos d'une main et son pouce, puis le bout des doigts de l'autre main, qui passe par-dessus. Le poignet en (0,0), les doigts vers le haut. */
+const SERRE=lisse([[-4.6,2],[-7,-3],[-9.6,-11],[-10.4,-20],[-9.4,-27],[-5,-31],[0,-32],[5,-31],[9.4,-27],[10.4,-20],[9.6,-11],[7,-3],[4.6,2]]),SERREPOUCE=gaine([[-2,-2,3.4],[-10.6,-9.6,3.4],[-12.4,-19,2.9]]);
+const serre=(C,a,k)=>{const J=l=>l.map(([x,y,r])=>[...placer([[x,y]],C,a,k)[0],r*k]);
+  return [-7.3,-2.4,2.5,7.3].map((x,i)=>doigt(J([[x,-28.6,2.5],[x,-22,2.6],[x*.98,[-16,-13.8,-13.6,-15.6][i],2.4]]),{ouvre:[.3,.3],f:.6,p:.3})).join('');};
+const TOUR=2*Math.PI,COTE=[ /* instant, coude, poignet, angle de la main ; l'autre bras : coude, poignet, angle. Les mains jointes tournent vers le bas, vers soi, puis vers le haut. */
+  [0,53,82,28,86,-1.62,57,66,29,76,-1.5],[.08,53,82,28,86,-1.62,57,66,29,76,-1.5],[.24,54,85,31,89,-1.2,56,63,31,79,-2.12],[.34,54,85,31,89,-1.2,56,63,31,79,-2.12],
+  [.43,55,81,33,83,-1.55,57,74,34,79,-1.55],[.52,55,81,33,83,-1.55,57,74,34,79,-1.55],[.6,66,95,45,92,-3.3,66,90,46,89,-3.3],[.66,74,100,43,95,-5,72,95,44,92,-5],[.72,80,101,55,92,-.34-TOUR,78,98,54,90,-.34-TOUR],[1,80,101,55,92,-.34-TOUR,78,98,54,90,-.34-TOUR]];
 GESTES.busteCroiseProfil=(t,souffle=0)=>{
-  const[ex,ey,wx,wy,a]=poses(COTE,t),W=[wx,wy],joint=t>.42,h=t>.72?`<circle class="halo" cx="51" cy="72" r="${(15+4*souffle).toFixed(2)}"/>`:'',M=k=>placer(joint?PINCE:TRANCHE,W,a,k);
-  const loin=joint?'':entierement([[[70,66,7],[ex-3,ey-6,6.4],[wx-1,wy-5,4.8]],{P:placer(TRANCHE,[wx-1,wy-5],a+.12,.8)}],1.2);
-  return h+loin+GESTES.profilBuste()+bras([82,65],[ex,ey],W,{r:[8.4,7.2,5],main:[{P:M(joint?.86:.8)}],raccord:RACCORD})+(joint?[-3,-8,-13].map(y=>trace(placer([[-5.4,y],[-1,y-1.4],[3.6,y-.6]],W,a,.86),.6,.25)).join(''):'');
+  const[ex,ey,wx,wy,a,fx,fy,vx,vy,b]=poses(COTE,t),E=[ex,ey],W=[wx,wy],G=[fx,fy],V=[vx,vy],k=.58,z=.74,j=Math.min(1,Math.max(0,(t-.36)/.05)),opaque=(o,d)=>o>=1?d:o<=0?'':`<g opacity="${o.toFixed(2)}">${d}</g>`;
+  const avant=[[...G,6.2],[...mix(G,V,.5),5.6],[...V,4.6]],pres=main=>bras([82,65],E,W,{r:[8.4,7.2,4.7],main,raccord:RACCORD});
+  /* L'autre bras est derrière le corps ; sa main passe par-dessus le poignet le plus proche, donc on la redessine devant. */
+  const loin=entierement([[[72,64,7],[...G,6.2]],avant,...mainDe(V,b,k,.8)])+traitsMain(V,b,k,.8),ouvertes=loin+GESTES.profilBuste()+pres(mainDe(W,a,k,-.8))+traitsMain(W,a,k,-.8)+(t>.16?`<svg x="-13" y="0" width="56" height="120" viewBox="-13 0 56 120">${loin}</svg>`:'');
+  const jointes=entierement([[[72,64,7],[...G,6.2]],avant])+GESTES.profilBuste()+pres([{P:placer(SERRE,W,a,z)},{P:placer(SERREPOUCE,W,a,z)}])+serre(W,a,z);
+  return '<g transform="translate(13,0)">'+(t>.72?`<circle class="halo" cx="47" cy="74" r="${(16+4*souffle).toFixed(2)}"/>`:'')+(j<1?ouvertes:'')+opaque(j,jointes)+'</g>';
 };
-/* Le personnage de dos, les mains sur les reins. d : les mains montent ou descendent ; chaud : la chaleur, de 0 à 1. */
+/* Le personnage de dos, les mains sur les reins : les paumes contre le dos, les doigts vers la colonne, les pouces en bas. d : les mains montent ou descendent ; chaud : la chaleur, de 0 à 1. */
 GESTES.dosFrotte=(d=0,chaud=.7)=>{
   const X=x=>65+(x-120)*.62,Y=y=>-3+y*.6,T=l=>l.map(([x,y])=>[X(x),Y(y)]),D=(l,f=.76,p=.3)=>trace(T(l),f,p)+trace(mir(T(l)),f,p);
   const corps=lisse(T([[108,50],[107,64],[98,70],[80,75],[66,81],[60,92],[66,108],[78,122],[86,144],[84,166],[76,186],[74,215]])),crane=lisse(T([[108,60],[107,50],[101,38],[100,28],[103,16],[111,9.6],[120,8]]));
   const S=[31.4,54.6],E=[16.4,82+d*.45],W=[33.6,94+d],a=1.76,k=.56,un=m=>{const x=l=>m<0?mir([l])[0]:l,C=x(W);
-    return bras(x(S),x(E),C,{r:[8,6.6,4.9],main:mainDe(C,m<0?-a:a,k,m<0?-1:1),raccord:(m<0?mir:z=>z)([[44,55.6,6.2],[33,54.8,6.6]])})+traitsMain(C,m<0?-a:a,k,m<0?-1:1);};
+    return bras(x(S),x(E),C,{r:[8,6.6,4.9],main:mainDe(C,m<0?-a:a,k,m<0?1:-1),raccord:(m<0?mir:z=>z)([[44,55.6,6.2],[33,54.8,6.6]])})+traitsMain(C,m<0?-a:a,k,m<0?1:-1);};
   const rond=x=>`<ellipse class="chaleur" cx="${x}" cy="${(95).toFixed(1)}" rx="${(13+3*chaud).toFixed(2)}" ry="${(12+3*chaud).toFixed(2)}" opacity="${chaud.toFixed(2)}"/>`;
   return D([[101,27],[96.6,25],[95.6,32],[98.6,39.6],[102.4,42]],.7,.3)+entierement([{P:[...corps,...mir(corps).reverse()]},{P:[...crane,...mir(crane).reverse()]}])
     +'<g class="os">'+D([[108,84],[101,92],[97,104],[100,115],[107,118]],.7,.2)+trace(T([[120,74],[120.6,100],[119.8,126],[120,176]]),.7,.2)+'</g>'+D([[111,57],[112,66]],.6,.2)+rond(52)+rond(78)+un(-1)+un(1);
@@ -816,7 +824,7 @@ Object.assign(GESTES.pas,{
   bougie:()=>`<svg width="130" height="120" viewBox="48 44 176 162.500">${MOUV.flamme.dessin(.6)}</svg>`,
   bougieprofil:()=>SECOND.flamme.dessin(.6),
   poser:()=>GESTES.dosFrotte(0,1),poserprofil:()=>GESTES.reinsprofil(0,1),
-  frotter:()=>GESTES.dosFrotte(0,.5)+fleche([10,78],[10,106])+fleche([120,78],[120,106]),
+  frotter:()=>GESTES.dosFrotte(0,.5)+fleche([15,96],[15,116])+fleche([115,96],[115,116]),
   frotterprofil:()=>GESTES.reinsprofil(-3,.5)+fleche([118,88],[118,112]),
   poids:()=>GESTES.debout(1),poidsdessus:()=>SECOND.poids.dessin(.25),
   /* Le pas : le talon se pose d'abord, puis le pied se déroule jusqu'aux orteils. */
