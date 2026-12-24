@@ -140,22 +140,23 @@ const os=(...P)=>'<g class="os">'+P.map(l=>trace(l,.76,.1)).join('')+'</g>';
 const GESTES={
   /* Les doigts posés à plat : 17 Ren Mai. */
   plat(){
-    const X=76,P=[76,75],F=[.76,.55];
-    const dos=lisse([[-6,84],[4,81],[9,77],[17,69.5],[24,59.5],[31,50],[37,44.3],[42,44.8],[42,50],[38,57],[36,64]]);
-    const bas=lisse([[37,99],[30,100.6],[20,105],[11,109.8],[4,113],[-6,117]]);
-    return [
+    /* Les proportions : le buste est vu d'un peu plus près (Z) et la main est ramenée à sa taille (M), pour que les doigts aient la bonne largeur à côté du sternum. */
+    const X=76,P=[76,75],F=[.76,.55],Z=1.25,M=.9;
+    const dos=lisse([[-18,87.6],[-6,84],[4,81],[9,77],[17,69.5],[24,59.5],[31,50],[37,44.3],[42,44.8],[42,50],[38,57],[36,64]]);
+    const bas=lisse([[37,99],[30,100.6],[20,105],[11,109.8],[4,113],[-6,117],[-18,121.8]]);
+    TRAIT.k=1/Z;const buste=[
       fond([[59,-4],[58.5,7],[53,14],[38,19],[20,23],[-4,28.6],[-4,124],[134,124],[134,24],[112,18.6],[99,14],[93.5,7],[93,-4]]),trace([[59,-4],[58.5,7],[53,14],[38,19],[20,23],[-4,28.6]]),trace([[93,-4],[93.5,7],[99,14],[112,18.6],[134,24]]),
       os([[70,30],[58,28],[42,31.5],[26,29.5]],miroir(X,[[70,30],[58,28],[42,31.5],[26,29.5]]),
          [[69,31.5],[67.5,40],[71,46],[70,82],[72.5,89],[76,91.5],[79.5,89],[82,82],[81,46],[84.5,40],[83,31.5]]),
-      DEUX(X,[[74,94.5],[66,101],[57,109],[52,117]]),
+      DEUX(X,[[74,94.5],[66,101],[57,109],[52,117]])].join('');
+    TRAIT.k=1/M;const main=[
       fondu('bras-plat',26,0,3,0),fond([...dos,[50,64],[50,98],...bas],'main','bras-plat'),
       doigt([[30,95.5,4],[42,95,3.9],[53,97,3.7],[61,100,3.4]],{ouvre:[.42,.12],f:F[0],p:F[1]}),pinceau(bas),
       doigt([[32,87,4.2],[48,85,4.1],[63,83.4,4],[76,83.2,3.8]],{ouvre:[.24,.36],f:F[0],p:F[1]}),
       doigt([[32,78,4.3],[48,76.4,4.2],[64,75.3,4.1],[80.5,75,3.9]],{ouvre:[.24,.24],f:F[0],p:F[1]}),
       doigt([[32,69,4.3],[47,68,4.2],[61,67.2,4],[75.5,67,3.8]],{ouvre:[.12,.24],f:F[0],p:F[1]}),
-      pinceau(dos),
-      point(...P),rond(...P)
-    ].join('');
+      pinceau(dos)].join('');TRAIT.k=1;
+    return `<g transform="translate(${X},80) scale(${Z}) translate(${-X},-80)">${buste}</g><g transform="translate(${P[0]},${P[1]}) scale(${M}) translate(${-P[0]},${-P[1]})">${main}</g>`+point(...P)+rond(...P);
   },
   /* Le pincement en haut du nez : 1 Vessie. Les yeux sont fermés. */
   pince(){
@@ -308,14 +309,15 @@ Object.assign(GESTES,{
   },
   /* Pour février. 20 Vésicule Biliaire : les deux pouces dans les creux, sous le bord du crâne. Vu de dos. */
   nuque(){
-    const X=65,P=[53.4,73],Q=[76.6,73],F=[.76,.55],un=()=>{
+    /* M : les mains à la taille de la tête. Le bout du pouce reste sur le point. */
+    const X=65,P=[53.4,73],Q=[76.6,73],F=[.76,.55],M=.8,un=()=>{
       const poignet1=lisse([[-8,134],[1,106],[6,92],[8.4,82],[9.4,72]]),poignet2=lisse([[20,134],[24.4,114],[26.6,104],[30,97],[35,91]]);
-      return doigt([[13.6,74,4.6],[14,56,4.5],[20,40,4.3],[29,29,3.9]],{ouvre:[.06,.3],f:F[0],p:F[1]})
+      TRAIT.k=1/M;const d=doigt([[13.6,74,4.6],[14,56,4.5],[20,40,4.3],[29,29,3.9]],{ouvre:[.06,.3],f:F[0],p:F[1]})
        +fondu('bras-vb20',0,96,0,114)+fond([...poignet1,[12,66],[30,66],[38,84],...poignet2.slice().reverse()],'main','bras-vb20')
        +doigt([[20,76,4.8],[21,60,4.7],[28,46,4.5],[38,37,4.1]],{ouvre:[.1,.2],f:F[0],p:F[1]})
        +doigt([[27,82,5],[28.6,68,4.9],[36,56,4.6],[46,49.6,4.2]],{ouvre:[.2,.2]})
        +doigt([[26,96,5.6],[34,88,5.2],[43,80.6,4.6],[51.6,74.4,3.9]],{ouvre:[.1,.3]})
-       +pinceau(poignet1)+pinceau(poignet2);};
+       +pinceau(poignet1)+pinceau(poignet2);TRAIT.k=1;return `<g transform="translate(${P[0]},${P[1]}) scale(${M}) translate(${-P[0]},${-P[1]})">${d}</g>`;};
     const co=lisse([[48,82],[48.4,94],[44,103],[30,109],[8,117],[-8,124]]);return fond([...co,...co.map(([x,y])=>[130-x,y]).reverse()])+DEUX(X,co.filter((_,i)=>i%14===0))
       +corps(lisse([[48,84],[42,76],[36,62],[33.6,44],[37,24],[49,10],[65,6],[81,10],[93,24],[96.4,44],[94,62],[88,76],[82,84]]))
       +trace([[44,74],[54,79.6],[65,81],[76,79.6],[86,74]],.76,.3)+os([[60.4,84],[60,100]],[[69.6,84],[70,100]])
@@ -363,12 +365,12 @@ Object.assign(GESTES,{
   /* Le troisième œil, de profil. */
   boutprofil(){
     const p=profil(.92,24,3),P=p.q(32.6,42);
-    return p.fond+p.bord+p.traits+p.oreille+point(...P)+pointe('ytp',P,{a:-38,k:.66,pouce:false})+rond(...P);
+    return p.fond+p.bord+p.traits+p.oreille+point(...P)+pointe('ytp',P,{a:-38,k:.74,pouce:false})+rond(...P);
   },
   /* 1 Vessie, de profil. */
   pinceprofil(){
     const p=profil(.92,24,3),P=p.q(37,46.8);
-    return doigt([[...p.q(4,60),3.6],[...p.q(16,50),3.4],[...p.q(26,45.4),3.1],[...p.q(33,44.6),2.8]],{f:.76,p:.4})+p.fond+p.bord+p.traits+p.oreille+point(...P)+pointe('ve1p',P,{a:-34,k:.66,pouce:false})+rond(...P);
+    return doigt([[...p.q(4,60),4],[...p.q(16,50),3.8],[...p.q(26,45.4),3.5],[...p.q(33,44.6),3.1]],{f:.76,p:.4})+p.fond+p.bord+p.traits+p.oreille+point(...P)+pointe('ve1p',P,{a:-34,k:.74,pouce:false})+rond(...P);
   },
   /* Baihui, de profil : le pouce en haut de l'oreille, les doigts au sommet du crâne. */
   baihuiprofil(){
@@ -386,13 +388,14 @@ Object.assign(GESTES,{
   nuqueprofil(){
     const p=profil(.92,1,3),P=p.q(94,72.6),F=[.76,.55],q=p.q,w=(x,y,r)=>[...q(x,y),r];
     const g=lisse([q(68.4,140),q(68,125),q(67.4,110),q(66.6,96),q(66,84)]),d=lisse([q(106,140),q(105,125),q(103.6,112),q(105,105),q(106.4,98)]);
-    return p.fond+p.bord+p.traits+point(...P)
+    const M=.84;TRAIT.k=1/M;const main=''
       +doigt([w(70,84,4.2),w(68,62,4.1),w(68,44,3.9),w(71,30,3.5)],{ouvre:[0,.14],f:F[0],p:F[1]})
       +doigt([w(77.6,84,4.4),w(77.6,60,4.3),w(80,40,4.1),w(84.6,25,3.6)],{ouvre:[.12,.14],f:F[0],p:F[1]})
       +fondu('bras-vb20p',...q(82,121),...q(82,127))+fond([...g,q(66,80),q(92,80),q(104,90),...d.slice().reverse()],'main','bras-vb20p')
       +doigt([w(86,86,4.6),w(87,66,4.5),w(91,48,4.3),w(96.4,33,3.8)],{ouvre:[.12,.16]})
       +doigt([w(101,98,5),w(101,89,4.8),w(98,81,4.4),w(94.8,74.4,3.7)],{ouvre:[.3,.02]})
-      +pinceau(g)+pinceau(d)+p.fondOreille+p.oreille+rond(...P);
+      +pinceau(g)+pinceau(d);TRAIT.k=1;
+    return p.fond+p.bord+p.traits+point(...P)+`<g transform="translate(${P[0]},${P[1]}) scale(${M}) translate(${-P[0]},${-P[1]})">${main}</g>`+p.fondOreille+p.oreille+rond(...P);
   }
 });
 GESTES.outils={prise,pointe,bouts,face,oreillesFace,profil,poignet};
@@ -422,14 +425,14 @@ GESTES.piedDessous=({k=.92,x=50,y=9,a=0,m=1,plie=0}={})=>{
 Object.assign(GESTES,{
   /* 3 Foie : sur le dessus du pied, entre les deux premiers orteils. */
   foie3(){
-    const p=dessusPied({x:52,y:19}),P=p.q(10.4,61);
+    const p=dessusPied({k:.74,x:54,y:33}),P=p.q(10.4,61);   /* le pied à la même taille que dans la vue de côté */
     return p.dessin+os([p.q(12,32),p.q(15,54),p.q(16.6,74)],[p.q(2.4,32),p.q(4,54),p.q(4.4,74)])
-      +point(...P)+pointe('lr3',P,{a:150,m:-1,k:.62,pouce:false})+rond(...P);
+      +point(...P)+pointe('lr3',P,{a:150,m:-1,k:.74,pouce:false})+rond(...P);
   },
   /* 36 Estomac : quatre doigts sous la rotule, un doigt vers l'extérieur du tibia. */
-  estomac36(){const P=[67,60];return jambe(13)+point(...P)+pointe('st36',P,{a:-22,k:.62,pouce:false})+rond(...P);},
+  estomac36(){const P=[67,60];return jambe(13)+point(...P)+pointe('st36',P,{a:-22,k:.68,pouce:false})+rond(...P);},
   /* 9 Rate : à l'intérieur de la jambe, sous le genou. */
-  rate9(){const P=[69,48];return jambe(-13)+point(...P)+pointe('sp9',P,{a:204,m:-1,k:.62,pouce:false})+rond(...P);}
+  rate9(){const P=[69,48];return jambe(-13)+point(...P)+pointe('sp9',P,{a:204,m:-1,k:.68,pouce:false})+rond(...P);}
 });
 /* Les deux plans des points de la tête. */
 GESTES.vues={oreillepoint:["oreilleface","oreillepoint"],troisieme:["bout","boutprofil"],oeil1v:["pince","pinceprofil"],baihui:["baihui","baihuiprofil"],nuque:["nuque","nuqueprofil"]};
@@ -659,7 +662,7 @@ Object.assign(GESTES,{
   },
   /* ---- Février ---- */
   /* Le troisième œil : le même visage que partout, l'index posé entre les sourcils. */
-  bout(){const P=[65,41];return GESTES.outils.oreillesFace()+GESTES.outils.face()+point(...P)+pointe('yt',P,{a:-122,m:-1,k:.62,pouce:false})+rond(...P);},
+  bout(){const P=[65,41];return GESTES.outils.oreillesFace()+GESTES.outils.face()+point(...P)+pointe('yt',P,{a:-122,m:-1,k:.76,pouce:false})+rond(...P);},
   /* 6 Maître du Cœur : le même poignet que partout. */
   pouce:()=>GESTES.outils.poignet('pc6',[50.6,84],{a:3,k:.8}),
   /* 17 Ren Mai : de profil, la main à plat sur la poitrine. */
@@ -667,21 +670,24 @@ Object.assign(GESTES,{
     const E=[82,102],P=[54.4,68];
     return GESTES.profilBuste()+(avec?point(...P):'')+doigt([[80,64,8.2],[83,82,7.8],[...E,7]],{ouvre:[.24,.02],classe:'corps'})+va(0,0,doigt([[...E,7],[73,96,6.2],[63.6,87,5]],{ouvre:[.12,.12],classe:'corps'})+doigt([[65,88.6,4.6],[59.6,79.6,4.2],[56.4,71,3.5],[55.4,63,2.9]],{ouvre:[.06,.06]})+trace([[59.4,76],[57.6,70],[57.2,65]],.6,.2),-9,E)+(avec?rond(...P):'');
   },
-  foie3cote(){const p=GESTES.piedCote([6,10]),P=p.q(50,74.4);return p.d+point(...P)+pointe('lr3c',P,{a:58,k:.62,pouce:false})+rond(...P);},
-  estomac36cote(){const P=[50.6,67];return jambeCote()+point(...P)+pointe('st36c',P,{a:168,m:-1,k:.66,pouce:false})+rond(...P);},
-  rate9cote(){const P=[62,53];return envers(jambeCote()+point(...P)+pointe('sp9c',P,{a:168,m:-1,k:.66,pouce:false})+rond(...P));},
+  foie3cote(){const p=GESTES.piedCote([6,10]),P=p.q(50,74.4);return p.d+point(...P)+pointe('lr3c',P,{a:58,k:.72,pouce:false})+rond(...P);},
+  estomac36cote(){const P=[50.6,67];return jambeCote()+point(...P)+pointe('st36c',P,{a:168,m:-1,k:.7,pouce:false})+rond(...P);},
+  rate9cote(){const P=[62,53];return envers(jambeCote()+point(...P)+pointe('sp9c',P,{a:168,m:-1,k:.7,pouce:false})+rond(...P));},
   /* Baihui, de dessus : là où les deux lignes se croisent. */
   baihuidessus(){
     const X=65,Y=62,o=[],nez=lisse([[59.6,24.6],[62,17],[65,14.6],[68,17],[70.4,24.6]]);for(let i=0;i<=60;i++){const a=-Math.PI/2+2*Math.PI*i/60;o.push([X+29*Math.cos(a)*(1+.05*Math.sin(a)),Y+38*Math.sin(a)]);}
-    const oreille=lisse([[37,52],[31,49],[28.6,56],[31,66],[36.4,69]]),un=n=>pointe(n,[X-3.4,Y],{a:-6,k:.6,pouce:false,deux:true});
+    const oreille=lisse([[37,52],[31,49],[28.6,56],[31,66],[36.4,69]]),un=n=>pointe(n,[X-3.4,Y],{a:-6,k:.68,pouce:false,deux:true});
     return corps(nez)+corps(oreille)+corps(mir(oreille))+fond(o,'corps')+pinceau(o)+`<path d="M65 24.500V99.500M36.500 62H93.500" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="2.400 2.800" opacity=".55"/>`+point(X,Y)+un('gvd1')+envers(un('gvd2'))+rond(X,Y);
   },
 });
+/* Toujours le même côté du corps : le gauche, dans toutes les vues d'un point (même règle que la planche des 361 points, table MIROIR de corps.js).
+   Ces vues ont été dessinées pour le côté droit : on les retourne ici, sans toucher au dessin. */
+for(const n of ['cheville','chevilledevant','plantecote','bordpied','bordpieddessus','poignetpetitcote','genouassis','plat','foie3','foie3cote','estomac36','rate9']){const f=GESTES[n];GESTES[n]=(...a)=>envers(f(...a));}
 /* Tous les plans de chaque point, avec leur légende. Les deux premiers vont dans la zone du point. */
 /* « De tout près » : la même image, agrandie autour du point. */
 const loupe=(f,[x,y],z=1.5)=>{TRAIT.k=1/z;const d=f();TRAIT.k=1;return `<svg width="130" height="120" viewBox="${(x-65/z).toFixed(1)} ${(y-60/z).toFixed(1)} ${(130/z).toFixed(1)} ${(120/z).toFixed(1)}">${d}</svg>`;};
 GESTES.loupe=loupe;GESTES.entier=entier;
-Object.assign(GESTES,{presPoignetpouce:()=>loupe(GESTES.poignetpouce,[52,63]),presPoignetpetit:()=>loupe(GESTES.poignetpetit,[56,63]),presBordpied:()=>loupe(GESTES.bordpied,[48,80]),ensembleplante:()=>entier([[14,297]])});
+Object.assign(GESTES,{presPoignetpouce:()=>loupe(GESTES.poignetpouce,[52,63]),presPoignetpetit:()=>loupe(GESTES.poignetpetit,[56,63]),presBordpied:()=>loupe(GESTES.bordpied,[82,80]),ensembleplante:()=>entier([[14,297]])});
 /* Quatre vues pour chaque point du cadeau : c'est la règle demandée. */
 GESTES.plans={
   poignetpouce:[['poignetpouce','La paume vers soi'],['poignetpoucecote','Côté pouce'],['presPoignetpouce','De tout près'],['ensemblepoignetpouce','Sur le corps']],
@@ -793,7 +799,7 @@ const MOUV={
   /* Réchauffer : la personne est vue de dos. Les mains se posent sur les reins, puis frottent de haut en bas. */
   dos:{duree:10,titre:'Les mains dans le dos',dessin:t=>cadre(GESTES.dosFrotte(...frotter(t,11))),mot:t=>t<.4?'laissez la chaleur passer':'frottez de haut en bas'},
   /* Marcher : tout le corps passe sur un pied, puis sur l'autre. */
-  poids:{duree:8,titre:'Le poids d’un pied sur l’autre',dessin(t){const x=Math.sin(2*Math.PI*t);return `<g transform="translate(5,-4) scale(1.77)">${GESTES.debout(Math.sign(x)*Math.min(1,Math.abs(x)*1.25))}</g>`;},mot:t=>t<.5?'tout le poids à droite':'puis tout le poids à gauche'},
+  poids:{duree:8,titre:'Le poids d’un pied sur l’autre',dessin(t){const x=Math.sin(2*Math.PI*t);return `<g transform="translate(5,-4) scale(1.77)">${GESTES.debout(-Math.sign(x)*Math.min(1,Math.abs(x)*1.25))}</g>`;},mot:t=>t<.5?'tout le poids à droite':'puis tout le poids à gauche'},
   /* Croiser : tout l'enchaînement, d'un seul mouvement. */
   croiser:{duree:16,titre:'Croiser, du début à la fin',dessin:t=>cadre(GESTES.busteCroise(...enchainer(t))),mot(t){const u=enchainer(t)[0];return t>.94?'puis décroisez':u<.1?'tendez les bras':u<.37?'croisez les poignets':u<.53?'entrelacez les doigts':u<.72?'ramenez par le bas':'respirez';}}
 };
@@ -830,7 +836,7 @@ Object.assign(GESTES.pas,{
   poser:()=>GESTES.dosFrotte(0,1),poserprofil:()=>GESTES.reinsprofil(0,1),
   frotter:()=>GESTES.dosFrotte(0,.5)+fleche([15,96],[15,116])+fleche([115,96],[115,116]),
   frotterprofil:()=>GESTES.reinsprofil(-3,.5)+fleche([118,88],[118,112]),
-  poids:()=>GESTES.debout(1),poidsdessus:()=>SECOND.poids.dessin(.25),
+  poids:()=>GESTES.debout(-1),poidsdessus:()=>SECOND.poids.dessin(.25),
   /* Le pas : le talon se pose d'abord, puis le pied se déroule jusqu'aux orteils. */
   talon:()=>sol+GESTES.piedCote([4,12],.92,0,16).d,orteils:()=>sol+GESTES.piedCote([4,4],.92,0,-20).d,
   /* Une main posée à plat sur la poitrine. */
@@ -838,6 +844,8 @@ Object.assign(GESTES.pas,{
     +bras([39,63],[24.6,96],C,{r:[8.4,7,5],main:mainDe(C,.98,.62,1),raccord:[[52,62.6,7],[40,63.2,7]]})+traitsMain(C,.98,.62,1)+'</g>';},
   coeurmainprofil:()=>GESTES.platprofil(false)
 });
+/* Une main sur la poitrine : de profil on voit le bras gauche, donc de face c'est aussi la main gauche. */
+{const f=GESTES.pas.coeurmain;GESTES.pas.coeurmain=()=>'<g transform="translate(130,0) scale(-1,1)">'+f()+'</g>';}
 Object.assign(GESTES.pasvues,{souffler:['bougie','bougieprofil'],poser:['poser','poserprofil'],frotter:['frotter','frotterprofil'],poids:['poids','poidsdessus'],pas:['talon','orteils'],coeurmain:['coeurmain','coeurmainprofil']});
 })();
 
