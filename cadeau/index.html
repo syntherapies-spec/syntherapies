@@ -592,15 +592,19 @@ function entier(L,{dos=false,un=false}={}){
     +(dos?'<g class="os">'+T([[0,58],[.6,90],[0,132]],.6,.3)+D([[9,66],[17,76],[14,92]],.6,.2)+'</g>'+T([[0,140],[0,164]],.55,.2):D([[3,23.6],[6,25.4],[9.4,24]])+T([[-.6,25],[-2,30],[1,30.6]])+T([[-3,34.6],[0,35.6],[3,34.6]]))
     +L.map(([x,y])=>(un?[1]:[1,-1]).map(c=>{const[X,Y]=q(c*x,y);return `<circle class="halo" cx="${X.toFixed(1)}" cy="${Y.toFixed(1)}" r="6"/><circle class="pt" cx="${X.toFixed(1)}" cy="${Y.toFixed(1)}" r="2"/>`;}).join('')).join('');
 }
-/* ---- Le poignet de côté : la paume à droite. pouce : vu du côté du pouce, qui est devant ; sinon, vu du côté du petit doigt, avec les trois autres doigts derrière. ---- */
-function poignetCote(nom,P,pouce){
-  const h=prise(nom,P,{a:3,k:.8}),dos=lisse([[32,140],[34,118],[36.4,100],[38.4,86],[38.6,74],[36.4,62],[36,50],[37.6,41]]),paume=lisse([[56.6,40],[60.6,47],[64.4,56],[65.4,64],[63,71],[59.6,75.4],[60,86],[62.6,102],[65.4,118],[67,140]]);
+/* ---- Le poignet de côté : la paume à droite. pouce : vu du côté du pouce, qui est devant ; sinon, vu du côté du petit doigt, avec les trois autres doigts derrière.
+   gauche : le poignet seul est retourné, pour que ce soit la main gauche (la paume passe à gauche). La main qui appuie, elle, n'est jamais retournée :
+   c'est la main droite, elle arrive toujours par la droite de l'image. ---- */
+function poignetCote(nom,P,pouce,gauche=false){
+  const Q=gauche?[130-P[0],P[1]]:P,h=prise(nom,Q,{a:3,k:.8}),dos=lisse([[32,140],[34,118],[36.4,100],[38.4,86],[38.6,74],[36.4,62],[36,50],[37.6,41]]),paume=lisse([[56.6,40],[60.6,47],[64.4,56],[65.4,64],[63,71],[59.6,75.4],[60,86],[62.6,102],[65.4,118],[67,140]]);
   const D=pouce?[[[43,46,5],[41.4,30,4.7],[42.6,16,4.4],[46,5.6,3.8]],[[47,46,5.4],[46.4,31,5],[48.4,18.4,4.7],[52.6,8.6,4]]]
     :[[[43,46,5],[41,28,4.7],[42.8,13,4.4],[47,3.6,3.8]],[[46,46,5.2],[44.6,30,4.8],[47,17,4.4],[51.4,8.4,3.8]],[[50,48,5.4],[49.6,36,4.9],[52,26.6,4.5],[56.4,19.4,3.9]]];
   const tendon=pouce?'':os([[55.6,92],[56.6,106],[58,122]]);
-  return h.derriere+bouts([[P[1]+10.6,46,30.6,2.7],[P[1]+16.2,46,28.6,2.8],[P[1]+21.8,46,28.6,2.75],[P[1]+27,46,30.6,2.4]])+D.map((d,i)=>doigt(d,{ouvre:[.12,.12],f:F[0],p:F[1]})).join('')
+  const derriere=gauche?bouts([[P[1]+10.6,78,61,2.7],[P[1]+16.2,78,59,2.8],[P[1]+21.8,78,59,2.75],[P[1]+27,78,61,2.4]]):bouts([[P[1]+10.6,46,30.6,2.7],[P[1]+16.2,46,28.6,2.8],[P[1]+21.8,46,28.6,2.75],[P[1]+27,46,30.6,2.4]]);
+  const poignet=D.map((d,i)=>doigt(d,{ouvre:[.12,.12],f:F[0],p:F[1]})).join('')
     +fond([...dos,[47,38],...paume])+pinceau(dos)+pinceau(paume)+(pouce?doigt([[50,68,7],[55,55,6.2],[61.4,43.6,5.4],[66.6,33.6,4.4]],{ouvre:[.3,.26]})+ongle(65.4,35.6,-1.1,4.8,2)
-      :trace([[56.4,42.6],[52.6,45],[49.6,49.4]],.7,.2)+trace([[53.6,30],[56.4,31.6]],.55,.1)+trace([[60.6,53],[56.6,58],[55.4,65]],.6,.2))+tendon+trace([[59.6,75.6],[55,76.6],[50.6,76]],.7,.2)+point(...P)+h.devant+rond(...P);
+      :trace([[56.4,42.6],[52.6,45],[49.6,49.4]],.7,.2)+trace([[53.6,30],[56.4,31.6]],.55,.1)+trace([[60.6,53],[56.6,58],[55.4,65]],.6,.2))+tendon+trace([[59.6,75.6],[55,76.6],[50.6,76]],.7,.2);
+  return h.derriere+derriere+(gauche?envers(poignet):poignet)+point(...Q)+h.devant+rond(...Q);
 }
 /* ---- La jambe de côté, le genou à gauche. ---- */
 function jambeCote(P,d=''){
@@ -610,7 +614,7 @@ function jambeCote(P,d=''){
 Object.assign(GESTES,{
   ensemblepoignetpouce:()=>entier([[60,146]]),ensemblepoignetpetit:()=>entier([[54,148]]),ensemblecheville:()=>entier([[10,278]]),ensembleoreille:()=>entier([[12.6,25]]),ensemblebordpied:()=>entier([[8.6,289]]),ensemblegenou:()=>entier([[18.6,214]],{dos:true}),
   poignetpoucecote:()=>poignetCote('lu9c',[56.4,76.4],true),
-  poignetpetitcote:()=>poignetCote('ht7c',[55,76.8],false),
+  poignetpetitcote:()=>poignetCote('ht7c',[55,76.8],false,true),
   poucecote:()=>poignetCote('pc6c',[60,92],true),
   /* 3 Rein : de derrière, entre le tendon du talon et l'os de la cheville. */
   chevillearriere(){
@@ -682,7 +686,7 @@ Object.assign(GESTES,{
 });
 /* Toujours le même côté du corps : le gauche, dans toutes les vues d'un point (même règle que la planche des 361 points, table MIROIR de corps.js).
    Ces vues ont été dessinées pour le côté droit : on les retourne ici, sans toucher au dessin. */
-for(const n of ['cheville','chevilledevant','plantecote','bordpied','bordpieddessus','poignetpetitcote','genouassis','plat','foie3','foie3cote','estomac36','rate9']){const f=GESTES[n];GESTES[n]=(...a)=>envers(f(...a));}
+for(const n of ['cheville','chevilledevant','plantecote','bordpied','bordpieddessus','genouassis','plat','foie3','foie3cote','estomac36','rate9']){const f=GESTES[n];GESTES[n]=(...a)=>envers(f(...a));}
 /* Tous les plans de chaque point, avec leur légende. Les deux premiers vont dans la zone du point. */
 /* « De tout près » : la même image, agrandie autour du point. */
 const loupe=(f,[x,y],z=1.5)=>{TRAIT.k=1/z;const d=f();TRAIT.k=1;return `<svg width="130" height="120" viewBox="${(x-65/z).toFixed(1)} ${(y-60/z).toFixed(1)} ${(130/z).toFixed(1)} ${(120/z).toFixed(1)}">${d}</svg>`;};
@@ -839,9 +843,11 @@ Object.assign(GESTES.pas,{
   poids:()=>GESTES.debout(-1),poidsdessus:()=>SECOND.poids.dessin(.25),
   /* Le pas : le talon se pose d'abord, puis le pied se déroule jusqu'aux orteils. */
   talon:()=>sol+GESTES.piedCote([4,12],.92,0,16).d,orteils:()=>sol+GESTES.piedCote([4,4],.92,0,-20).d,
-  /* Une main posée à plat sur la poitrine. */
-  coeurmain:()=>{const C=[45,88],D=[103,122];return `<g transform="translate(6.5,-1) scale(.9)">`+entierement([{P:[...lisse(TRONC),...lisse(mir(TRONC)).reverse()]}])+visage(65,26.4,.44)+bras([91,63],[100,92],D,{r:[8.4,7,5.4],raccord:[[78,62.6,7],[90,63.2,7]]})
-    +bras([39,63],[24.6,96],C,{r:[8.4,7,5],main:mainDe(C,.98,.62,1),raccord:[[52,62.6,7],[40,63.2,7]]})+traitsMain(C,.98,.62,1)+'</g>';},
+  /* Une main posée à plat sur la poitrine. L'autre bras pend le long du corps, avec sa main : jamais un bras sans main. */
+  coeurmain:()=>{const C=[45,88],D=[102,116],b=Math.PI-.05,T=[...TRONC.slice(0,-1),[38.6,120],[37.6,140],[38.4,166]],t=TRAIT.k;TRAIT.k=t*.9/.8;
+    const d=`<g transform="translate(13,-1) scale(.8)">`+entierement([{P:[...lisse(T),...lisse(mir(T)).reverse()]}])+trace([[65,141],[65,166]],.6,.2)+visage(65,26.4,.44)
+    +bras([91,63],[99,92],D,{r:[8.4,7,5],main:mainDe(D,b,.62,-1),raccord:[[78,62.6,7],[90,63.2,7]]})+traitsMain(D,b,.62,-1)
+    +bras([39,63],[24.6,96],C,{r:[8.4,7,5],main:mainDe(C,.98,.62,1),raccord:[[52,62.6,7],[40,63.2,7]]})+traitsMain(C,.98,.62,1)+'</g>';TRAIT.k=t;return d;},
   coeurmainprofil:()=>GESTES.platprofil(false)
 });
 /* Une main sur la poitrine : de profil on voit le bras gauche, donc de face c'est aussi la main gauche. */
