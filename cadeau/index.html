@@ -22,7 +22,7 @@ h1,h2{color:var(--titre);line-height:1.08;outline:none}h1{font-size:42px;margin:
 button{min-height:48px;padding:0 22px;font:inherit;font-size:17px;color:#fff;background:var(--dessins);border:1px solid var(--dessins);border-radius:24px;cursor:pointer}button.pause{color:var(--dessins);background:#fff;border-color:#a9b2c8;min-height:44px;font-size:16px}:is(button,a,h1,h2):focus-visible{outline:3px solid #C9A24B;outline-offset:3px;border-radius:8px}
 .jour header{position:relative;margin:0 -22px 24px -22px;padding:30px 22px 22px;background:var(--voile)}.entete .dessin{position:absolute;top:24px;right:10px;width:118px;height:80px}.quand{font-size:16px;color:var(--gris)}.jour h2{margin:0 118px 8px 0}.intro{font-size:23px;line-height:1.28;color:#66501f;padding-right:4px}.ideal{margin-top:16px;padding-top:12px;border-top:1px solid #cfd6ea}.ideal p{font:italic 500 21px/1.2 "Cormorant Garamond",Georgia,serif;color:#66501f}.ideal ul{list-style:none;display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:8px}.ideal li{display:flex;align-items:center;gap:9px;font-size:16px;line-height:1.3}.picto{flex:none;fill:none;stroke:var(--dessins);stroke-width:1.25;stroke-linecap:round;stroke-linejoin:round}.picto text{font:400 13.5px Spectral,Georgia,serif;font-variant-numeric:lining-nums;fill:var(--dessins);stroke:none;text-anchor:middle}
 .film{background:var(--voile);border-radius:14px;text-align:center;padding:4px 0 14px;margin-bottom:26px}.film>svg{display:block;width:100%;max-width:360px;aspect-ratio:1;margin:0 auto 4px}.film text,.souffle text{font-size:19px;fill:var(--dessins);font-variant-numeric:lining-nums}
-.trait,.film .pt,.souffle .pt{fill:var(--dessins)}.trait,.souffles .trait{fill:var(--dessins)}.peau{fill:oklch(from var(--dessins) var(--clair,.925) calc(c*.3) h)}.papier{fill:#fff}.or{fill:#EBCC88}.acc .trait{fill:var(--accent)}.chaleur{fill:#E2BE63;fill-opacity:.6}.flammefond{fill:#F6E7BE}.coeur{fill:#E2BE63}.pt{fill:var(--accent)}.halo{fill:var(--accent);fill-opacity:.24}.bord{fill:var(--dessins);stroke:var(--dessins);stroke-linejoin:round}.os{opacity:.55}.film .halo{fill:#C9A24B;fill-opacity:.5}
+.trait,.film .pt,.souffle .pt{fill:var(--dessins)}.trait,.souffles .trait{fill:var(--dessins)}.peau{fill:oklch(from var(--dessins) var(--clair,.925) calc(c*.3) h)}.papier{fill:#fff}.or{fill:#EBCC88}.acc .trait{fill:var(--accent)}.chaleur{fill:#E2BE63;fill-opacity:.6}.flammefond{fill:#F6E7BE}.coeur{fill:#E2BE63}.pt{fill:var(--accent)}.halo{fill:var(--accent);fill-opacity:.24}.bord{fill:var(--dessins);stroke:var(--dessins);stroke-linejoin:round}.os{opacity:.55}.leger{fill:var(--dessins);fill-opacity:.085}.cache{fill:none;stroke:var(--accent)}.rep{fill:var(--dessins);fill-opacity:.86;font-family:"Spectral",Georgia,serif;font-style:italic;paint-order:stroke;stroke:oklch(from var(--dessins) var(--clair,.925) calc(c*.3) h);stroke-linejoin:round}.fil{stroke:var(--dessins);stroke-opacity:.55;fill:none}.mesure line{stroke:var(--accent);stroke-linecap:round;fill:none}.num circle{fill:var(--accent)}.mains .num text{fill:#fff;font-family:"Spectral",Georgia,serif;font-weight:600}.film .halo{fill:#C9A24B;fill-opacity:.5}
 .pas{list-style:none}.pas li{display:grid;grid-template-columns:44px 1fr;margin-bottom:16px;align-items:start}.num{font-size:46px;line-height:.74;color:var(--accent);font-variant-numeric:lining-nums}
 .geste{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%;margin:10px 0 6px}.geste figure{margin:0}.geste figure>svg{display:block;width:100%;height:auto;background:var(--voile);border-radius:14px}.film .second{max-width:250px;aspect-ratio:13/12;margin-top:14px}.film .seconde{margin-bottom:10px}.lire{text-align:center;margin-bottom:22px}.point .lire{margin:0 0 12px}.film p{font-size:16px;color:var(--gris);margin-bottom:8px}
 /* La main arrive, se pose le temps d'une respiration, puis s'éloigne. Le halo du point suit le souffle. */
@@ -628,10 +628,10 @@ Object.assign(GESTES,{
       +pinceaux(repasse('M35 30C33 16 41 7 50 9C58 11 60 22 55 31C52 37 50 40 49 46C48 51 42 52 39 47',.54,22+k*59,2+k*37.4),.9,.6)+pinceau(repasse('M41 28C40 20 45 15 50 17C54 19 53 26 50 30C48 33 46 36 46 40',.54,22+k*59,2+k*37.4),.7,.3)
       +point(...P)+pointe('si19t',P,{a:-52,k:.6,pouce:false})+rond(...P);
   },
-  /* 1 Rein : le pied de côté, le pouce dessous. */
+  /* 1 Rein : le pied de côté. Le point est sous le pied : de côté on ne le voit pas. Le pouce passe dessous, un rond en pointillé dit où. */
   plantecote(){
-    const p=GESTES.piedCote([14,-26],.94),P=p.q(58,100.4),h=prise('ki1c',P,{a:62,k:.86,poing:true});
-    return h.derriere+p.d+point(...P)+h.devant+rond(...P);
+    const p=GESTES.piedCote([14,-26],.94),P=p.q(58,100.4),h=prise('ki1c',[P[0],P[1]-2],{a:62,k:.86,poing:true});
+    return h.derriere+h.devant+p.d+`<circle class="cache" cx="${P[0].toFixed(1)}" cy="${(P[1]-1.6).toFixed(1)}" r="5.6" style="fill:none;stroke:var(--accent);stroke-width:1.4;stroke-dasharray:2.8 2.2"/>`;
   },
   /* 1 Rein : les orteils pliés, le creux apparaît. */
   plantepliee(){const p=GESTES.piedDessous({plie:9}),P=p.q(-1,42),h=prise('ki1p',P,{a:4,k:.98});
@@ -687,7 +687,7 @@ GESTES.plans={
   poignetpouce:[['poignetpouce','La paume vers soi'],['poignetpoucecote','Côté pouce'],['presPoignetpouce','De tout près'],['ensemblepoignetpouce','Sur le corps']],
   cheville:[['cheville','Côté intérieur'],['chevillearriere','De derrière'],['chevilledevant','De devant'],['ensemblecheville','Sur le corps']],
   oreillepoint:[['oreilleface','De face'],['oreillepoint','De tout près'],['oreilletete','De profil'],['ensembleoreille','Sur le corps']],
-  plante:[['plante','Sous le pied'],['plantecote','De côté'],['plantepliee','Orteils pliés'],['ensembleplante','Sur le corps']],
+  plante:[['plante','Sous le pied'],['plantecote','De côté, point dessous'],['plantepliee','Orteils pliés'],['ensembleplante','Sur le corps']],
   bordpied:[['bordpied','Côté intérieur'],['bordpieddessus','De dessus'],['presBordpied','De tout près'],['ensemblebordpied','Sur le corps']],
   poignetpetit:[['poignetpetit','La paume vers soi'],['poignetpetitcote','Côté petit doigt'],['presPoignetpetit','De tout près'],['ensemblepoignetpetit','Sur le corps']],
   genou:[['genou','Creux poplité, de dos'],['genoucote','Creux poplité, de côté'],['genouassis','Assis'],['ensemblegenou','Sur le corps, de dos']],
